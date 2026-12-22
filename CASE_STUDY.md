@@ -1,7 +1,7 @@
 # Case study: local captions across languages
 
 ## At a glance
-**Alex Shade · independent, AI-assisted project.** [v1.1.5 pre-release](https://github.com/Wommper1/VRChatUniversalTranslator/releases/tag/v1.1.5), Windows 11 x64. Evidence reviewed October 28, 2026. The default branch includes later development changes; a source build and the downloadable ZIP are not necessarily identical.
+**Alex Shade · independent, AI-assisted project.** [v1.1.6 pre-release](https://github.com/Wommper1/VRChatUniversalTranslator/releases/tag/v1.1.6), Windows 11 x64. Evidence reviewed December 22, 2026. The default branch can include later development changes; a source build and the downloadable ZIP are not necessarily identical.
 
 ## The challenge
 Follow VRChat speech across languages using local recognition and captions, without a paid cloud transcription service. This is an independent project, unaffiliated with VRChat Inc.
@@ -22,9 +22,9 @@ Alex's contribution is concept, product direction and AI-assisted building and t
 The verification record describes noisy-input hallucinations, multi-speaker overlap, latency tradeoffs, bounded queues, and the phone-display PIN limiter. Changes were checked against specific tests. Their presence does not mean real lobby accuracy or every device path has been accepted.
 
 ## The result and limits
-The v1.1.5 verification section reports 74 automated checks, startup and phone-server self-tests, and a controlled process-capture proof. These are prior records, not new tests run for this document. A physical SteamVR headset, phone through the network, and full live-session acceptance remain open. Automatic captions and speaker labels can be wrong; the phone view is plain HTTP and is intended only for a trusted network.
+The v1.1.6 verification section reports 75 automated checks and startup and phone-server self-tests. The controlled process-capture proof was last run for v1.1.5; the audio capture code did not change in v1.1.6. These are prior records, not new tests run for this document. A physical SteamVR headset, phone through the network, and full live-session acceptance remain open. Automatic captions and speaker labels can be wrong; the phone view is plain HTTP and is intended only for a trusted network.
 
-The default-branch commit `01fa1005` updates sherpa-onnx and fast-English model validation after the release. Read the matching tag's documentation when assessing the v1.1.5 ZIP; do not attribute later source changes to that package.
+v1.1.6 updates sherpa-onnx, which runs fast English captions and speaker labels, and checks the fast English model when it loads. Neither feature has been recorded as tested in a live lobby on the new library. Read the matching tag's documentation when assessing a downloaded ZIP.
 
 ## Try it / what comes next
 Use the [download instructions](README.md#download-and-install) and [QUICK_START.md](QUICK_START.md), including the model download. Follow the consent and responsible-use guidance before captioning other people. The [acceptance checklist](ACCEPTANCE_CHECKLIST.md) is the clearest route to more useful real-world evidence; no completion date is promised.
