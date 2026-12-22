@@ -1,3 +1,13 @@
+# 1.1.6 — newer speech library for fast English captions and speaker labels
+
+This is a maintenance release: no new features. Settings, downloaded models and language packs carry over unchanged. It is still a **pre-release**: the same real-VRChat, SteamVR and phone checks as before are outstanding (see [ACCEPTANCE_CHECKLIST.md](ACCEPTANCE_CHECKLIST.md)), and the new library has **not** been tried in a live VRChat lobby.
+
+- **Updated sherpa-onnx from 1.13.8 to 2.0.1.** The app uses it for the optional fast English captions and the optional speaker labels (both off by default and experimental).
+- **A damaged fast English model is still caught when it loads.** sherpa-onnx 2 no longer reports an error when a model cannot be loaded, so the app now runs a moment of silence through the fast English engine at start-up. If that fails, the app says the fast engine could not start and Whisper handles all speech, instead of failing on the first caption. New automated check.
+- **Updated a package pin in the optional language tools** (setuptools 84.0.0 to 84.1.0). It is used only if you set up the language tools after installing this version.
+- **Documentation:** the privacy notes now give the full size of the fast English download (about 182 MB at most) and describe the phone display's wrong-PIN limits as they have worked since 1.1.5.
+- **Behind the scenes (not in the app):** the Release workflow now refuses to build if the README's download links point at another version; 75 automated checks (74 in 1.1.5).
+
 # 1.1.5 — fewer made-up captions, screen-reader names, a safer phone display PIN
 
 Settings, downloaded models and language packs carry over unchanged. It is still a **pre-release**: the same real-VRChat, SteamVR and phone checks as before are outstanding (see [ACCEPTANCE_CHECKLIST.md](ACCEPTANCE_CHECKLIST.md)), and the two caption and screen-reader changes below were tested with the automated checks, not yet in a live lobby or with a real screen reader.

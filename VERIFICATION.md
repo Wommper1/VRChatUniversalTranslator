@@ -1,6 +1,26 @@
-# Verification — versions 1.1.0 to 1.1.5
+# Verification — versions 1.1.0 to 1.1.6
 
 This records what was actually run and what was not. It is not a claim of bug-free or fully hardware-accepted software; see "Not verified" below.
+
+## Release 1.1.6, 2026-12-22
+
+1.1.6 updates sherpa-onnx from 1.13.8 to 2.0.1 (fast English captions, speaker labels) and checks the fast English model when it is loaded (see [RELEASE_NOTES.md](RELEASE_NOTES.md)). The optional language tools pin setuptools 84.1.0. What was run on the build PC (Windows 11, .NET SDK 10.0.405, Windows PowerShell 5.1):
+
+| Check | Result |
+| --- | --- |
+| Debug build and Release build, warnings as errors | 0 warnings, 0 errors |
+| Automated checks | 75/75 (74 in 1.1.5, plus one for a broken fast English model) |
+| WPF `--smoke-test` and `--phone-self-test` | pass, both from source and from the extracted ZIP |
+| Normal start of the extracted program, with a throwaway user profile | started, stayed running and responding, and logged version 1.1.6 |
+| Known-vulnerable packages | none in any project |
+| Package contents | 659 files. Compared with the published 1.1.5 package, the only file added and the only one removed is the .NET debugging library whose name carries the runtime version (10.0.1326 to 10.0.1626). Many other files differ: the newer .NET runtime, sherpa-onnx, the app's own files and the documents |
+| Package check (`scripts/check-package.ps1`) | the required files are present; nothing that looks like a setting, model, log or key; no user name, build-machine folder or e-mail address in any file |
+
+The sherpa-onnx update itself was compared side by side with 1.13.8 when it was merged (pull request 22): the same fast English text on three test recordings, the same speaker similarity values on three clips and the same voice detector results. That comparison was not repeated for this release.
+
+The published ZIP is built by the Release workflow on GitHub, so its hash differs from a build on the build PC.
+
+Not run for this release: a live VRChat session (so fast English captions and speaker labels on the new library are untested in a lobby), the in-app downloads of the fast English and speaker models, `--capture-proof` (the audio capture code is unchanged), the SteamVR headset, typed replies to the VRChat chatbox, a physical phone, language packs and their setup with the new setuptools pin, a real screen reader, and code signing (not used).
 
 ## Release 1.1.5, 2026-10-20
 
